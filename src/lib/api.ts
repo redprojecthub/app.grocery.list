@@ -7,18 +7,26 @@ export type Item = {
   id: string
   name: string
   price: number
+  /** Main photo URL, or null when the item has no photo. */
+  imageUrl: string | null
   photos: string[]
   photoUrls: Photo[]
   createdAt: string
 }
-export type ListEntry = { itemId: string; name: string; price: number; quantity: number }
+export type ListEntry = { itemId: string; name: string; price: number; quantity: number; imageUrl?: string | null }
 export type GroceryList = { id: string; name: string; entries: ListEntry[]; total: number; createdAt: string }
 export type ItemInput = { name: string; price: number; photos: string[] }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = { Authorization: `Bearer ${publicAnonKey}` }
   if (init.body && !(init.body instanceof FormData)) headers['Content-Type'] = 'application/json'
-  const res = await fetch(`${BASE}${path}`, { ...init, headers })
+  let res: Response
+  try {
+    res = await fetch(`${BASE}${path}`, { ...init, headers })
+  } catch {
+    // Network/CORS failure: usually the Supabase edge function isn't deployed or reachable.
+    throw new Error('Cannot reach the server. Make sure the Supabase edge function is deployed.')
+  }
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`)
   return data as T

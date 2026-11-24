@@ -99,7 +99,7 @@ export function ShopView({
               >
                 <button onClick={() => toggle(item.id)} className="text-left" aria-pressed={isSel}>
                   <div className="relative">
-                    <ItemThumb item={item} className="aspect-[4/3]" />
+                    <ItemThumb item={item} className="aspect-[4/3]" fit="contain" bgClassName="bg-white" />
                     <span
                       className={`absolute left-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border-2 transition ${
                         isSel ? 'border-leaf bg-leaf text-white' : 'border-white bg-white/70 text-transparent'

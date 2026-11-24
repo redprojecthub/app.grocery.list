@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ImagePlus, Loader2, Trash2 } from 'lucide-react'
 import { api, type Item, type ItemInput, type Photo } from '../lib/api'
 import { Modal } from './Modal'
+import { optimizeImage } from '../lib/image'
 
 export function ItemFormModal({
   item,
@@ -28,7 +29,7 @@ export function ItemFormModal({
     await Promise.all(
       list.map(async (file) => {
         try {
-          const photo = await api.uploadPhoto(file)
+          const photo = await api.uploadPhoto(await optimizeImage(file))
           setPhotos((p) => [...p, photo])
         } catch (e) {
           setError(e instanceof Error ? e.message : 'Upload failed')

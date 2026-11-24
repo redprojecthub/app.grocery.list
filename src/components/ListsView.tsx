@@ -56,8 +56,8 @@ export function ListsView({
               <div className="border-t border-dashed border-line bg-paper/50 px-5 py-4">
                 <table className="w-full text-sm">
                   <tbody>
-                    {list.entries.map((e) => (
-                      <tr key={e.itemId}>
+                    {list.entries.map((e, i) => (
+                      <tr key={`${e.itemId}-${i}`}>
                         <td className="py-1.5">{e.name}</td>
                         <td className="py-1.5 text-right text-muted">
                           {e.quantity} × {formatPeso(e.price)}
