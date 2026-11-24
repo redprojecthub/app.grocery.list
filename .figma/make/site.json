@@ -1,0 +1,10 @@
+{
+  "description": "Manage grocery items with photos and prices, build shopping lists with quantities, and see total costs in Philippine pesos to plan spending.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
