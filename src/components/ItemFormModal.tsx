@@ -1,3 +1,5 @@
+//using camera camera and gallery to upload photos
+
 import { useRef, useState } from 'react'
 import { ImagePlus, Loader2, Trash2 } from 'lucide-react'
 import { api, type Item, type ItemInput, type Photo } from '../lib/api'
